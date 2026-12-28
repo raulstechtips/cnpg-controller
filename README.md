@@ -22,7 +22,7 @@ The chart is published to GHCR, not to Harbor, because the Harbor database needs
 
 ## Values
 
-Environment values are in `cluster-config` (`apps/<env>/cnpg-operator.yaml`).
+Environment values are in `cluster-config` (`apps/<env>/cnpg-controller.yaml`).
 
 | Value | Default | Function |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Any other top-level key fails the render. An operator value such as `replicaCoun
 ## Safety rules
 
 - Never delete the CRDs. Kubernetes then deletes every `Cluster` and its volume claims.
-- Keep `prune: false` and the annotation `argocd.argoproj.io/sync-options: Delete=false` on the Argo CD app `cnpg-operator`.
+- Keep `prune: false` and the annotation `argocd.argoproj.io/sync-options: Delete=false` on the Argo CD app `cnpg-controller`.
 - Do not change the release name. It would create a second operator next to the running one.
 
 ## Upgrades
