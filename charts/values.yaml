@@ -1,0 +1,21 @@
+# Only differences from the upstream chart defaults. Each key is the name of a dependency.
+
+# The operator. One replica is the leader; the other one takes over when a node fails.
+cloudnative-pg:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 100Mi
+    limits:
+      memory: 256Mi
+
+# The Barman Cloud plugin. The operator calls it for each cluster that uses the plugin.
+plugin-barman-cloud:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 10m
+      memory: 100Mi
+    limits:
+      memory: 256Mi
