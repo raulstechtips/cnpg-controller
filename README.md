@@ -22,7 +22,7 @@ The chart is published to GHCR, not to Harbor, because the Harbor database needs
 
 ## Values
 
-Environment values are in `cluster-config` (`apps/<env>/cnpg-controller.yaml`).
+Dev and prod use the chart defaults, so `cluster-config` has only `argo/<env>/cnpg-controller.yaml` and no values file.
 
 | Value | Default | Function |
 | --- | --- | --- |
