@@ -1,0 +1,15 @@
+project-config:
+  project-name: cnpg-controller
+  project-description: "Helm chart that installs the CloudNativePG operator and its Barman Cloud plugin"
+  project-namespace: cnpg-system
+  publish-targets: [ghcr]
+  argo-deploy-targets:
+    - cnpg-operator
+  argo-release-targets:
+    - cnpg-operator
+  pipeline-steps:
+    helm-test: true
+    trivy-scan: true
+    opengrep-scan: true
+    helm-package-upload: true
+    argo-deploy: true

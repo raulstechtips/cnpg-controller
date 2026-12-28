@@ -1,0 +1,58 @@
+suite: Upstream operator and plugin wiring
+templates:
+  - charts/cloudnative-pg/templates/deployment.yaml
+  - charts/plugin-barman-cloud/templates/deployment.yaml
+  - charts/plugin-barman-cloud/templates/service.yaml
+release:
+  name: cnpg
+  namespace: cnpg-system
+tests:
+  - it: keeps the name and the selector of the running operator
+    template: charts/cloudnative-pg/templates/deployment.yaml
+    asserts:
+      - equal:
+          path: metadata.name
+          value: cnpg-cloudnative-pg
+      - equal:
+          path: metadata.namespace
+          value: cnpg-system
+      # A Deployment selector cannot change. The cnpg-cluster NetworkPolicy also selects these labels.
+      - equal:
+          path: spec.selector.matchLabels
+          value:
+            app.kubernetes.io/name: cloudnative-pg
+            app.kubernetes.io/instance: cnpg
+  - it: passes the wrapper values to the operator
+    template: charts/cloudnative-pg/templates/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.replicas
+          value: 2
+      - equal:
+          path: spec.template.spec.containers[0].resources
+          value:
+            requests: {cpu: 100m, memory: 100Mi}
+            limits: {memory: 256Mi}
+  - it: passes the wrapper values to the plugin
+    template: charts/plugin-barman-cloud/templates/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.replicas
+          value: 2
+      - equal:
+          path: spec.template.spec.containers[0].resources
+          value:
+            requests: {cpu: 10m, memory: 100Mi}
+            limits: {memory: 256Mi}
+  - it: lets the operator find the plugin in its own namespace
+    template: charts/plugin-barman-cloud/templates/service.yaml
+    asserts:
+      - equal:
+          path: metadata.name
+          value: barman-cloud
+      - equal:
+          path: metadata.namespace
+          value: cnpg-system
+      - equal:
+          path: metadata.labels["cnpg.io/pluginName"]
+          value: barman-cloud.cloudnative-pg.io
