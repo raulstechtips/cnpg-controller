@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependency updates
+  - Upgrade `jenkins-shared-library` from `1.3.0` to `2.1.1`.
+
+- Dependency updates
   - Upgrade the `cloudnative-pg` chart from `0.29.2` to `0.30.0`.
 
 [Unreleased]: https://github.com/raulstechtips/cnpg-controller/commits/main
